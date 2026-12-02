@@ -73,6 +73,7 @@ export interface Coverage {
   }[]
   progress: Record<Market, string>
   demo: boolean
+  cache_only?: boolean
 }
 export interface NewsItem {
   title: string

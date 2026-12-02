@@ -19,6 +19,7 @@ from rapidfuzz.distance import DamerauLevenshtein
 from ..adapters.directories import load_directory
 
 MARKETS = ("CN", "HK", "US")
+CACHE_ONLY = os.getenv("DATA_SOURCE", "live").lower() == "cache"
 DB = Path(
     os.environ.get("ECG_DB")
     or os.environ.get("PULSE_DB")
@@ -329,6 +330,10 @@ def cached(key, ttl, loader):
             row = con.execute(
                 "SELECT body,fetched FROM cache WHERE key=?", (key,)
             ).fetchone()
+        if CACHE_ONLY:
+            if row is None:
+                raise ValueError("缓存未收录此项数据")
+            return {**json.loads(row[0]), "fetched_at": row[1], "stale": True}
         now = int(time.time())
         if row and now - row[1] < ttl:
             return {**json.loads(row[0]), "fetched_at": row[1], "stale": False}

@@ -297,6 +297,9 @@ export function Home() {
         <h1>市场总览</h1>
         <span>沪深北 · 香港 · 美国</span>
       </div>
+      {coverage.data?.cache_only && (
+        <p className="notice" role="status">服务器当前展示缓存行情与资讯，时间以各数据来源标注为准。</p>
+      )}
       <div className="overview-top">
         {market === 'ALL' ? (
           <section className="index-feature">

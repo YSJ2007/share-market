@@ -301,7 +301,7 @@ def page(market, query, sort, days, page, size, until=None):
             latest=latest,
             available=dict(views=views, likes=likes),
             fetched_at=fetched,
-            stale=bool(failed_sources),
+            stale=store.CACHE_ONLY or bool(failed_sources),
             unavailable=sorted(failed_sources),
         )
 

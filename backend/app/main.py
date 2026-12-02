@@ -21,7 +21,7 @@ from .services.quote_service import InvalidSymbol, QuoteService
 
 Market = Literal["CN", "HK", "US"]
 demo = os.getenv("DATA_SOURCE", "live").lower() == "mock"
-progress = {m: "准备同步" for m in store.MARKETS}
+progress = {m: "仅显示缓存" if store.CACHE_ONLY else "准备同步" for m in store.MARKETS}
 
 
 def sync(market, stop):
@@ -51,6 +51,9 @@ def sync(market, stop):
 async def lifespan(app):
     store.initialize()
     news_archive.initialize()
+    if store.CACHE_ONLY:
+        yield
+        return
     stop = Event()
     Thread(target=news_archive.sync, args=(stop,), daemon=True).start()
     for market in store.MARKETS:
@@ -78,7 +81,9 @@ def provider(fn, *args):
         return fn(*args)
     except Exception as exc:
         logging.getLogger("uvicorn.error").warning("上游数据暂不可用: %s", exc)
-        raise HTTPException(503, "来源暂未提供此项数据，请稍后重试。") from exc
+        raise HTTPException(
+            503, "当前缓存未收录此项数据。" if store.CACHE_ONLY else "来源暂未提供此项数据，请稍后重试。"
+        ) from exc
 
 
 if demo:
@@ -89,7 +94,7 @@ else:
     def health() -> HealthResponse:
         return {
             "status": "ok",
-            "data_source": "live",
+            "data_source": "cache" if store.CACHE_ONLY else "live",
             "timestamp": datetime.now(timezone.utc),
         }
 
@@ -116,7 +121,7 @@ def identity(symbol: str, market: Market):
 
 @app.get("/api/v1/coverage")
 def coverage():
-    return {"items": store.status(), "progress": progress, "demo": demo}
+    return {"items": store.status(), "progress": progress, "demo": demo, "cache_only": store.CACHE_ONLY}
 
 
 @app.get("/api/v1/markets")
@@ -171,7 +176,13 @@ def news(
     market: Market | None = None,
     page: int = Query(1, ge=1, le=1000),
 ):
-    feed = provider(feeds.news, resolve(symbol, market) if symbol else None, page)
+    security = resolve(symbol, market) if symbol else None
+    if store.CACHE_ONLY:
+        scope = security["market"] if security else market
+        query = security["symbol"] if security else ""
+        cached = news_archive.page(scope, query, "time", 0, page, 20)
+        return {key: cached[key] for key in ("items", "stale", "fetched_at")}
+    feed = provider(feeds.news, security, page)
     news_archive.ingest(feed["items"], feed["fetched_at"])
     return feed
 

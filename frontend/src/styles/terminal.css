@@ -1,0 +1,613 @@
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: #80bfff;
+}
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+.desk-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 48px;
+}
+.desk-nav nav {
+  display: flex;
+  align-self: stretch;
+  align-items: stretch;
+  gap: 22px;
+}
+.desk-nav nav a {
+  display: flex;
+  align-items: center;
+  color: #a1a1a6;
+  font-size: 0.9rem;
+  border-bottom: 2px solid transparent;
+}
+.desk-nav nav [aria-current] {
+  color: #fff;
+  border-color: #2997ff;
+}
+.desk-nav .stock-search {
+  margin-left: auto;
+  width: min(32vw, 330px);
+}
+kbd {
+  font: 10px var(--font-code);
+  color: #aaa;
+  white-space: nowrap;
+  border: 1px solid #46464b;
+  border-radius: 3px;
+  padding: 2px 4px;
+}
+.stock-search-option small {
+  margin-left: auto;
+  color: #a1a1a6;
+}
+.stock-search-option mark {
+  color: #93c6ff;
+  background: transparent;
+}
+.desk {
+  padding-bottom: 4rem;
+}
+.pagehead,
+.section-title,
+.caption,
+.index-meta,
+.pager,
+.filters,
+.detail-head,
+.coverage {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.pagehead {
+  margin: 38px 0 24px;
+}
+.pagehead h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -0.055em;
+  font-weight: 650;
+  line-height: 1.15;
+}
+.pagehead > span,
+.caption,
+.crumb,
+.coverage,
+.notice {
+  color: #a1a1a6;
+  font-size: 0.83rem;
+}
+.desk h2 {
+  font-weight: 600;
+}
+.section-title h2,
+.side h2,
+.watch h2 {
+  font-size: 1.25rem;
+}
+.section-title {
+  margin-bottom: 16px;
+}
+.section-title a,
+.tickerlink,
+.notice button,
+.pager a {
+  color: #60aeff;
+  font-size: 0.85rem;
+}
+.overview-top,
+.overview-bottom {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 32px;
+}
+.overview-top {
+  border-block: 1px solid #333;
+  padding-block: 22px;
+}
+.side,
+.overview-bottom > section + section {
+  border-left: 1px solid #303033;
+  padding-left: 28px;
+}
+.overview-bottom {
+  margin: 34px 0;
+}
+.index-feature {
+  background: linear-gradient(130deg, #121719, #090a0c 76%);
+  border-top: 2px solid #444e54;
+  padding: 20px 24px 12px;
+  min-width: 0;
+}
+.index-meta {
+  color: #a1a1a6;
+  font-size: 0.82rem;
+}
+.segments {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.segments button,
+.segments a,
+.outline,
+.filters button,
+.filters select,
+.pager a {
+  padding: 5px 10px;
+  border: 1px solid #303034;
+  background: #121215;
+  font-size: 0.85rem;
+}
+.segments [aria-pressed='true'],
+.segments .selected {
+  background: #293139;
+  color: #cae4ff;
+  border-color: #50687c;
+}
+.index-feature h2 {
+  font-size: 1.25rem;
+  margin: 18px 0 4px;
+}
+.index-feature h2 small,
+.rank small,
+.quote-line small,
+.market-table small {
+  display: block;
+  color: #a1a1a6;
+  font: 0.75rem/1.5 var(--font-code);
+}
+.index-feature h2 small {
+  display: inline;
+  margin-left: 6px;
+}
+.index-price {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 620;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+.index-price > span {
+  font-size: 1rem;
+  letter-spacing: normal;
+}
+.spark {
+  width: 100%;
+  height: 110px;
+  display: block;
+  margin: 12px 0;
+}
+.positive {
+  color: var(--signal-up);
+}
+.negative {
+  color: var(--signal-down);
+}
+.caption {
+  font-size: 0.77rem;
+  margin: 10px 0;
+}
+.quote-line,
+.rank {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #2c2c2e;
+}
+.quote-line > span:last-child,
+.rank > span:last-child {
+  margin-left: auto;
+  text-align: right;
+  flex-shrink: 0;
+}
+.rank em {
+  font: 14px var(--font-code);
+  color: #888;
+}
+.rank > span:nth-child(2) {
+  min-width: 0;
+}
+.rank b,
+.quote-line b {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.stories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stories li {
+  border-bottom: 1px solid #28282a;
+  padding: 12px 0;
+}
+.stories p {
+  font-size: 0.76rem;
+  color: #aaa;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 5px;
+}
+.stories i {
+  width: 12px;
+  height: 1px;
+  background: #666;
+}
+.stories li > a {
+  display: block;
+  line-height: 1.5;
+  font-weight: 550;
+}
+.stories a.tickerlink {
+  font-size: 0.76rem;
+  margin-top: 5px;
+}
+.news-tabs,
+.filters {
+  padding: 12px 0;
+  border-block: 1px solid #303033;
+}
+.watch,
+.coverage {
+  padding: 18px 0;
+  border-top: 1px solid #303033;
+}
+.coverage b {
+  color: #ccc;
+}
+.filters form {
+  display: flex;
+  gap: 5px;
+}
+.filters input,
+.filters select {
+  background: #161617;
+  padding: 7px 10px;
+}
+.filters input {
+  width: min(42vw, 280px);
+}
+.market-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.market-table th,
+.market-table td {
+  padding: 10px 6px;
+  border-bottom: 1px solid #262629;
+  text-align: right;
+}
+.market-table th {
+  font-size: 0.79rem;
+  color: #acaeb1;
+  font-weight: 500;
+}
+.market-table td:first-child,
+.market-table th:first-child {
+  text-align: left;
+  max-width: 300px;
+}
+.market-table tbody tr {
+  cursor: pointer;
+}
+.market-table tbody tr:hover,
+.rank:hover,
+.quote-line:hover {
+  background: #101113;
+}
+.pager {
+  justify-content: center;
+  margin: 22px auto;
+  font-size: 0.83rem;
+}
+.notice {
+  padding: 18px 0;
+}
+.crumb {
+  margin-top: 24px;
+}
+.detail-head .price-hero {
+  min-height: auto;
+  padding: 16px 0;
+}
+.desk .metrics {
+  margin-bottom: 35px;
+}
+.desk .stock-chart {
+  margin-top: 15px;
+}
+.detail-head {
+  align-items: start;
+}
+.outline {
+  margin-top: 18px;
+}
+.news-tabs + .stories li {
+  max-width: 840px;
+  padding-block: 19px;
+}
+.news-tabs + .stories li > a:first-of-type {
+  font-size: 1.14rem;
+}
+@media (max-width: 780px) {
+  .desk-nav {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding-block: 9px;
+  }
+  .desk-nav nav {
+    gap: 10px;
+  }
+  .desk-nav .stock-search {
+    order: 4;
+    width: 100%;
+  }
+  .desk-nav .convention-toggle {
+    margin-left: auto;
+  }
+  .overview-top,
+  .overview-bottom {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .side,
+  .overview-bottom > section + section {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .side {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .side h2 {
+    grid-column: 1/-1;
+  }
+  .side .quote-line {
+    display: block;
+  }
+  .side .quote-line > span:last-child {
+    text-align: left;
+  }
+  .pagehead {
+    margin: 24px 0 16px;
+  }
+  .col1,
+  .col4,
+  .col5,
+  .col6 {
+    display: none;
+  }
+  .market-table td:first-child {
+    overflow-wrap: anywhere;
+    width: 47%;
+  }
+  .index-feature {
+    padding: 14px;
+  }
+  .desk-nav nav a {
+    font-size: 0.8rem;
+  }
+  .coverage {
+    display: grid;
+  }
+  .desk .price-hero {
+    min-width: 0;
+  }
+  .detail-head {
+    gap: 0;
+  }
+  .pagehead > span {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 400px) {
+  .desk-nav {
+    gap: 7px;
+  }
+  .desk-nav .brand {
+    font-size: 18px;
+  }
+  .brand-mark {
+    width: 20px;
+  }
+  .desk-nav nav {
+    gap: 7px;
+  }
+  .desk-nav .convention-toggle {
+    font-size: 0.72rem;
+  }
+  .side .quote-line b {
+    font-size: 0.87rem;
+  }
+}
+
+.filters .saved-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-right: auto;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.filters .saved-filter input {
+  width: 16px;
+  height: 16px;
+  accent-color: #2997ff;
+}
+.star {
+  width: 36px;
+  min-height: 36px;
+  border-radius: 5px;
+  color: #a1a1a6;
+  font-size: 1.3rem;
+}
+.star[aria-pressed='true'] {
+  color: #ffcf68;
+}
+.star:hover,
+.star:focus-visible {
+  background: #232428;
+}
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #abaeb2;
+  font-size: 0.85rem;
+}
+.sort-control select {
+  background: #161617;
+  border: 1px solid #38383b;
+  color: #f5f5f7;
+  padding: 7px 10px;
+}
+.stories .story-stats {
+  margin: 7px 0 0;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.market-table tbody tr {
+  cursor: default;
+}
+.search-note {
+  display: block;
+}
+.stock-search-dropdown {
+  max-height: min(65vh, 440px);
+  overflow: auto;
+}
+.stock-search-option {
+  overflow-wrap: anywhere;
+}
+.index-feature .index-meta h2 {
+  margin: 0;
+}
+.quote-line,
+.rank {
+  font-variant-numeric: tabular-nums;
+}
+.quote-line > span:first-child {
+  min-width: 0;
+}
+.quote-line small {
+  line-height: 1.45;
+}
+@media (max-width: 780px) {
+  .market-table .star {
+    width: 30px;
+  }
+  .desk-nav nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .desk-nav nav a {
+    padding: 5px 0;
+  }
+  .desk-nav .convention-toggle {
+    order: 2;
+  }
+  .filters {
+    gap: 10px;
+  }
+  .side .quote-line > span {
+    display: block;
+  }
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg-canvas, #000);
+}
+html {
+  scroll-padding-top: 70px;
+}
+.pager {
+  gap: 0.45rem;
+  align-items: center;
+}
+.pager form,
+.page-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.pager input {
+  width: 4em;
+  padding: 0.3rem;
+  background: #17191c;
+  border: 1px solid #45484c;
+  text-align: center;
+}
+.pager button,
+.pager a {
+  padding: 0.32rem 0.55rem;
+  border: 1px solid #393d42;
+  border-radius: 3px;
+}
+.pager [aria-current='page'] {
+  color: #cde6ff;
+  background: #1c3041;
+  border-color: #4980a8;
+}
+.pager [aria-disabled='true'] {
+  color: #777;
+}
+.pager small {
+  color: #ffb599;
+}
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.filters input[type='checkbox'] {
+  width: auto;
+}
+.news-controls,
+.scope-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+@media (max-width: 780px) {
+  html {
+    scroll-padding-top: 150px;
+  }
+  .desk-nav nav {
+    gap: 4px;
+  }
+  .market-table td,
+  .market-table th {
+    padding-inline: 4px;
+  }
+  .visit-time {
+    font-size: 0.72rem;
+  }
+  .pager {
+    gap: 0.26rem;
+  }
+  .pager a,
+  .pager button {
+    padding: 0.3rem 0.4rem;
+  }
+}

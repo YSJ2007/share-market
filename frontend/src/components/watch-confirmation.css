@@ -1,0 +1,37 @@
+.watch-confirm {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(400px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 24px;
+  color: var(--text-primary);
+  background: #1c1c1e;
+  border: 1px solid #48484a;
+  border-radius: 16px;
+  box-shadow: 0 16px 64px #0009;
+  overflow-wrap: anywhere;
+}
+.watch-confirm::backdrop { background: rgb(0 0 0 / 70%); }
+html:has(.watch-confirm[open]) { overflow: hidden; }
+.market-table .watch-member[aria-pressed='true'] { color: var(--text-primary); }
+.watch-confirm h2 { margin: 0 0 16px; font-size: 20px; line-height: 28px; font-weight: 650; }
+#watch-security { margin: 0; font-size: 16px; line-height: 24px; }
+#watch-security span { display: block; color: var(--text-secondary); font: 13px/20px var(--font-code); }
+#watch-consequence { margin: 12px 0 24px; color: var(--text-secondary); font-size: 15px; line-height: 24px; }
+.watch-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.watch-actions button {
+  flex: 1 1 110px; min-height: 44px; padding: 8px 12px; border-radius: 8px;
+  background: #343438; color: var(--text-primary); font: 600 15px/22px var(--font-ui);
+  border: 1px solid #85858b;
+}
+.watch-actions .remove-watch { color: #ff9b96; border-color: #c27672; background: #372324; }
+.watch-actions button:hover { filter: brightness(1.12); }
+.watch-actions button:active { filter: brightness(.94); }
+.watch-actions button:focus-visible { outline: 2px solid var(--accent-interactive); outline-offset: 3px; }
+@media (max-width: 480px) { .watch-confirm { padding: 20px; } }
+@media (pointer: coarse), (max-width: 780px) {
+  .market-table .star, .detail-head .outline { min-width: 44px; min-height: 44px; }
+}

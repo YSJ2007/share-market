@@ -111,10 +111,10 @@
   position: absolute;
   inset: 0;
   background-image: repeating-linear-gradient(to bottom, transparent 0 57px, var(--bg-surface, #161617) 57px 58px);
-  animation: stock-chart-pulse 1.25s ease-in-out infinite alternate;
+  animation: stock-chart-glow 1.25s ease-in-out infinite alternate;
 }
 
-@keyframes stock-chart-pulse {
+@keyframes stock-chart-glow {
   from { opacity: 0.72; }
   to { opacity: 1; }
 }

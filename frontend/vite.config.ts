@@ -8,7 +8,7 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: {
-      '/api': `http://127.0.0.1:${process.env.PULSE_BACKEND_PORT || '8000'}`,
+      '/api': `http://127.0.0.1:${process.env.ECG_BACKEND_PORT || process.env.PULSE_BACKEND_PORT || '8000'}`,
     },
   },
 })

@@ -59,7 +59,7 @@ async def lifespan(app):
     stop.set()
 
 
-app = FastAPI(title="Pulse 市场行情", version="2.0", lifespan=lifespan)
+app = FastAPI(title="ECG 市场行情", version="2.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"])
 
 

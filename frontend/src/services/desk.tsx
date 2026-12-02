@@ -165,9 +165,13 @@ export function pageUrl(changes: Record<string, string>) {
   return location.pathname + '?' + params
 }
 
-const storageKey = 'pulse.watchlist'
+export function readDeskSetting(key: 'green' | 'watchlist' | 'history') {
+  return localStorage.getItem(`ecg.${key}`) ?? localStorage.getItem(`pulse.${key}`)
+}
+
+const storageKey = 'ecg.watchlist'
 function stored() {
-  return localStorage.getItem(storageKey) || '[]'
+  return readDeskSetting('watchlist') || '[]'
 }
 function subscribe(change: () => void) {
   window.addEventListener('storage', change)
@@ -221,9 +225,9 @@ export function toggleFavorite(stock: StockSummary) {
   localStorage.setItem(storageKey, JSON.stringify(rows))
   window.dispatchEvent(new Event(storageKey))
 }
-const historyKey = 'pulse.history'
+const historyKey = 'ecg.history'
 function historyData() {
-  return localStorage.getItem(historyKey) || '[]'
+  return readDeskSetting('history') || '[]'
 }
 export function useVisits() {
   const raw = useSyncExternalStore(subscribe, historyData)

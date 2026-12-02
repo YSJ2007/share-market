@@ -20,9 +20,9 @@ from ..adapters.directories import load_directory
 
 MARKETS = ("CN", "HK", "US")
 DB = Path(
-    os.environ.get(
-        "PULSE_DB", Path(__file__).resolve().parents[2] / "data" / "markets.sqlite3"
-    )
+    os.environ.get("ECG_DB")
+    or os.environ.get("PULSE_DB")
+    or Path(__file__).resolve().parents[2] / "data" / "markets.sqlite3"
 )
 converter = OpenCC("t2s")
 index_lock = threading.Lock()

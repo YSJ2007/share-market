@@ -13,7 +13,7 @@ import requests
 from ..services.market_store import cached, connect, public, indexed, MARKETS
 from .tencent import stock_quote, beijing_chart
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; Pulse coursework)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; ECG coursework)"}
 SOURCE = "Yahoo Finance"
 ZONES = {"CN": "Asia/Shanghai", "HK": "Asia/Hong_Kong", "US": "America/New_York"}
 

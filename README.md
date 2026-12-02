@@ -1,16 +1,16 @@
-# Pulse 行情与财经资讯
+# ECG 行情与财经资讯
 
-Pulse 是在本地运行的 React + Vite + FastAPI 股票网站。首页看主要指数和市场榜单，行情中心筛选证券，详情页看分时、日线、盘口和公司新闻。自选和涨跌配色保存在当前浏览器。
+ECG 取名自 Electrocardiogram（心电图）。这是一个基于 React、Vite 和 FastAPI 的股票行情与财经资讯网站。首页看主要指数和市场榜单，行情中心筛选证券，详情页看分时、日线、盘口和公司新闻。自选和涨跌配色保存在当前浏览器。
 
 ## Windows 本地运行
 
 已安装依赖后，在项目根目录的 PowerShell 执行：
 
 ```powershell
-python start_pulse.py
+python start_ecg.py
 ```
 
-打开 [Pulse](http://127.0.0.1:5173/)。启动命令会检查并复用运行中的 Pulse。若需要换端口，可执行 `python start_pulse.py --backend-port 8001 --frontend-port 5174`，随后打开终端打印的地址。
+打开 [ECG](http://127.0.0.1:5173/)。启动命令会检查并复用运行中的 ECG。若需要换端口，可执行 `python start_ecg.py --backend-port 8001 --frontend-port 5174`，随后打开终端打印的地址。
 
 首次安装依赖或手动启动时，在两个 PowerShell 终端中分别从项目根目录执行下面的命令。需要 Python 3.11+、Node.js 20.19.x 或 22.12+，首次目录同步需要联网。
 
@@ -48,7 +48,7 @@ npm.cmd run dev
 
 ## 配置和验收
 
-默认 `DATA_SOURCE=live`，不需要行情密钥。可用 PowerShell 设置 `$env:DATA_SOURCE='mock'` 后重新启动，仅把兼容版个股搜索、报价、走势切换为模拟演示。榜单、目录及资讯仍使用真实来源。恢复时执行 `$env:DATA_SOURCE='live'`。可选 `PULSE_DB` 指定数据库文件。后端读取进程环境变量。前端的 `frontend/.env.local` 可配置 `VITE_API_BASE_URL`，留空走本地 Vite 代理。
+默认 `DATA_SOURCE=live`，不需要行情密钥。可用 PowerShell 设置 `$env:DATA_SOURCE='mock'` 后重新启动，仅把兼容版个股搜索、报价、走势切换为模拟演示。榜单、目录及资讯仍使用真实来源。恢复时执行 `$env:DATA_SOURCE='live'`。可选 `ECG_DB` 指定数据库文件。后端读取进程环境变量。前端的 `frontend/.env.local` 可配置 `VITE_API_BASE_URL`，留空走本地 Vite 代理。
 
 2026-12-01 本机同步和验收记录，按北京时间。目录包含 A 股 4 个、港股 1 个和美股 3 个主要指数。可用行情数量会随来源变化。
 
@@ -62,7 +62,7 @@ npm.cmd run dev
 
 在上述目录规模下，`贵州茅苔`、`guizhoumaotai`、`gzmt` 的第一名均为 SH600519，`tengxun` 第一名为 00700.HK，`APPL` 第一名为 AAPL，`000001` 前两项为平安银行和上证指数。首轮冷查询约 1.66 秒，预热后的样例为 27–165 毫秒，包含本机 HTTP 开销。目录匹配依据证券身份、别名、拼音和编辑距离，短数字代码保留歧义供选择。
 
-可选浏览器回归脚本 `tests/browser_smoke.py` 使用 Python Playwright 和本机 Edge。安装 `python -m pip install playwright` 后，在服务运行时从根目录执行 `python tests/browser_smoke.py`。支持设置 `PULSE_TEST_URL` 和 `PULSE_SCREEN_DIR`。脚本检查桌面/手机四页、长表、纠错查询、K 线读数、自选持久化、后退以及打开新闻原文。
+可选浏览器回归脚本 `tests/browser_smoke.py` 使用 Python Playwright 和本机 Edge。安装 `python -m pip install playwright` 后，在服务运行时从根目录执行 `python tests/browser_smoke.py`。支持设置 `ECG_TEST_URL` 和 `ECG_SCREEN_DIR`。脚本检查桌面/手机四页、长表、纠错查询、K 线读数、自选持久化、后退以及打开新闻原文。
 
 ### 搜索结果抽查
 
@@ -85,4 +85,4 @@ npm.cmd run dev
 
 浏览器验收使用隔离 Edge，桌面 1440px 和手机视口 390px 均完成四页跳转、无页面横向溢出、图表悬停、自选持久化和打开新浪新闻原文。模拟浏览器网络中断时，自动轮询显示错误、保留报价，恢复后点击重试可重新加载。后端单独验证了上游失败时保留原抓取时间、服务恢复时更新缓存。美国交易时段的两次 MSFT 报价分别为 490.23 和 489.93 美元，来源时间随之更新。手机验收使用浏览器模拟视口。
 
-[API 契约](docs/api-contract.md) · [原始设计](dev_requirement.html)。根目录的 `test_server.py` 单独测试端口 20050 的探活和回显。
+[API 契约](docs/api-contract.md) · [ECG 前端设计规范](docs/ecg-design.html) · [原始设计](dev_requirement.html)。根目录的 `test_server.py` 单独测试端口 20050 的探活和回显。

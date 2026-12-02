@@ -13,6 +13,7 @@ import {
   labels,
   useSaved,
   useFeed,
+  readDeskSetting,
 } from './services/desk'
 import type { Market } from './services/desk'
 import { request } from './services/api'
@@ -150,7 +151,7 @@ function Detail({
 }
 export default function App() {
   const [green, setGreen] = useState(
-    () => localStorage.getItem('pulse.green') === 'yes',
+    () => readDeskSetting('green') === 'yes',
   )
   const parts = location.pathname.split('/').filter(Boolean)
   const nav = [
@@ -166,8 +167,10 @@ export default function App() {
       <header className="app-header">
         <div className="shell desk-nav">
           <a className="brand flex items-center" href="/">
-            <span className="brand-mark" />
-            Pulse
+            <svg className="brand-mark" viewBox="0 0 72 48" fill="none" aria-hidden="true">
+              <path d="M2 31h5c4 0 5-7 9-7s5 7 9 7h2l3 8 5-33 5 36 4-11h2c5 0 7-9 11-9s5 9 10 9h3" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            ECG
           </a>
           <nav>
             {nav.map(([url, label]) => (
@@ -186,7 +189,7 @@ export default function App() {
             role="switch"
             aria-checked={green}
             onClick={() => {
-              localStorage.setItem('pulse.green', green ? 'no' : 'yes')
+              localStorage.setItem('ecg.green', green ? 'no' : 'yes')
               setGreen(!green)
             }}
           >

@@ -562,7 +562,7 @@
             遵循“一次只做一件事、首屏零认知负担”的苹果官网主页哲学，产品整体采用<strong>单列居中通栏（最大内容宽 1120px，两侧大片留白）</strong>的四段式垂直信息架构，彻底告别传统三栏拼贴：
           </p>
           <ul class="clean-list">
-            <li><strong>顶栏极简导航（48px 高度）</strong>：左侧单色品牌字标（如 <code>Pulse</code>），中间为胶囊形股票代码搜索框（支持回车直查与 <code>SZ399001</code> / <code>AAPL</code> / <code>NVDA</code> / <code>00700.HK</code> 快捷示例标签），右侧仅保留一个“红涨绿跌 / 绿涨红跌”市场配色切换开关，无二级下拉菜单。</li>
+            <li><strong>顶栏极简导航（48px 高度）</strong>：左侧单色品牌字标（如 <code>ECG</code>），中间为胶囊形股票代码搜索框（支持回车直查与 <code>SZ399001</code> / <code>AAPL</code> / <code>NVDA</code> / <code>00700.HK</code> 快捷示例标签），右侧仅保留一个“红涨绿跌 / 绿涨红跌”市场配色切换开关，无二级下拉菜单。</li>
             <li><strong>Hero 核心报价区（大字报排版）</strong>：左对齐展示股票名称、交易所代码与状态圆点；下方以 56px–64px 超大无衬线等宽数字（<code>font-variant-numeric: tabular-nums</code>）呈现最新价，同行紧跟涨跌额与涨跌幅，让核心信号在 0.5 秒内被读取。</li>
             <li><strong>主视觉交互图表区（Lightweight Charts）</strong>：顶部提供极简文字型周期切换（分时 / 1D / 5D / 1M / 1Y）与图表形态切换（面积线 / K 线），下方 420px 高度纯黑画布承载实时十字光标悬停读数（OHLC 与成交量柱），移除所有厚重外边框与背景水印。</li>
             <li><strong>底部结构化指标网格与轻量对比条</strong>：以 1px 发丝线分隔的 4 列开放式网格展示核心盘口数据（今开、昨收、最高、最低、成交量、成交额、市盈率 PE、总市值）；最底部用单行扁平自选条替代东方财富冗长的侧边栏，点击任意代码即触发后端请求刷新全页。</li>
@@ -853,7 +853,7 @@
         </div>
         <div class="col-5-12">
           <p>采用单一 Monorepo 结构最利于评审者一键阅读代码，同时 Vercel 与 Render 均支持在项目设置中直接指定 <code>Root Directory</code>（分别为 <code>frontend</code> 与 <code>backend</code>），无需拆分两个仓库：</p>
-          <pre class="code-inline-block">stock-pulse/
+          <pre class="code-inline-block">share-market/
 ├── frontend/                  # Vercel 部署根目录
 │   ├── src/
 │   │   ├── components/        # SearchBar, PriceHero, StockChart, MetricsGrid

@@ -1,4 +1,4 @@
-"""Start or reuse the local Pulse backend and Vite dev server."""
+"""Start or reuse the local ECG backend and Vite dev server."""
 
 import argparse
 import json
@@ -34,17 +34,17 @@ def healthy(url):
         return False
 
 
-def pulse_backend(url):
+def ecg_backend(url):
     try:
         spec = json.loads(read(url + "/openapi.json"))
-        return spec["info"]["title"] == "Pulse 市场行情" and healthy(url)
+        return spec["info"]["title"] == "ECG 市场行情" and healthy(url)
     except (ValueError, KeyError, TypeError):
         return False
 
 
-def pulse_frontend(url):
+def ecg_frontend(url):
     home = read(url + "/")
-    return "<title>Pulse · 股票行情</title>" in home and "/@vite/client" in home
+    return "<title>ECG · 股票行情</title>" in home and "/@vite/client" in home
 
 
 def listening(port):
@@ -99,15 +99,15 @@ def main():
         if not listening(args.frontend_port) and (not node or not vite.is_file()):
             raise RuntimeError("找不到 Node.js 或 Vite。请按 README 安装前端依赖。")
         start(
-            "后端", args.backend_port, pulse_backend,
+            "后端", args.backend_port, ecg_backend,
             [sys.executable, "-m", "uvicorn", "backend.app.main:app",
              "--host", HOST, "--port", str(args.backend_port)],
             ROOT, children,
         )
         start(
-            "前端", args.frontend_port, pulse_frontend,
+            "前端", args.frontend_port, ecg_frontend,
             [node or "node", str(vite), "--port", str(args.frontend_port)],
-            front, children, {**os.environ, "PULSE_BACKEND_PORT": str(args.backend_port)},
+            front, children, {**os.environ, "ECG_BACKEND_PORT": str(args.backend_port)},
         )
         url = f"http://{HOST}:{args.frontend_port}"
         if not healthy(url):
@@ -115,7 +115,7 @@ def main():
         entry = read(url + "/src/main.tsx")
         if not entry or entry.lstrip().startswith("<!doctype"):
             raise RuntimeError("Vite 无法加载前端入口，请查看前端日志。")
-        print(f"Pulse 可访问  {url}/", flush=True)
+        print(f"ECG 可访问  {url}/", flush=True)
         if children:
             print("保持此终端打开，按 Ctrl+C 停止本次启动的服务。", flush=True)
             while all(p.poll() is None for p in children):
@@ -135,4 +135,7 @@ def main():
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main())

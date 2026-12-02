@@ -28,8 +28,8 @@ PAGE = r"""<!doctype html>
     .brand { color: var(--green); display: flex; gap: 10px; align-items: center; }
     .brand-mark { width: 9px; height: 9px; background: var(--green); box-shadow: 0 0 15px var(--green); transform: rotate(45deg); }
     .connection { display: inline-flex; align-items: center; gap: 8px; letter-spacing: .1em; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); animation: pulse 1.5s infinite; }
-    @keyframes pulse { 50% { opacity: .35; box-shadow: 0 0 3px var(--green); } }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); animation: beacon-glow 1.5s infinite; }
+    @keyframes beacon-glow { 50% { opacity: .35; box-shadow: 0 0 3px var(--green); } }
     .hero { min-height: 450px; display: grid; place-items: center; text-align: center; padding: 48px 0 34px; perspective: 900px; }
     .hero-inner { animation: arrive 1s both; }
     @keyframes arrive { from { opacity: 0; transform: translateY(18px) rotateX(8deg); } to { opacity: 1; transform: none; } }

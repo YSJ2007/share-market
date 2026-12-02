@@ -65,7 +65,7 @@ US_ALIASES = {
 
 def _get(url):
     response = requests.get(
-        url, timeout=(5, 25), headers={"User-Agent": "Pulse/2.0 (securities directory)"}
+        url, timeout=(5, 25), headers={"User-Agent": "ECG/2.0 (securities directory)"}
     )
     response.raise_for_status()
     return response

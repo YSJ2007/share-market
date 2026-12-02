@@ -1,12 +1,12 @@
-"""Optional local acceptance test: PULSE_TEST_URL, PULSE_BROWSER_CHANNEL, PULSE_SCREEN_DIR."""
+"""Optional local acceptance test: ECG_TEST_URL, ECG_BROWSER_CHANNEL, ECG_SCREEN_DIR."""
 
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 
-base = os.getenv("PULSE_TEST_URL", "http://127.0.0.1:5173")
-screens = os.getenv("PULSE_SCREEN_DIR")
+base = os.getenv("ECG_TEST_URL") or os.getenv("PULSE_TEST_URL", "http://127.0.0.1:5173")
+screens = os.getenv("ECG_SCREEN_DIR") or os.getenv("PULSE_SCREEN_DIR")
 
 
 def verify(page, width):
@@ -86,7 +86,7 @@ def verify(page, width):
 if __name__ == "__main__":
     with sync_playwright() as p:
         browser = p.chromium.launch(
-            channel=os.getenv("PULSE_BROWSER_CHANNEL", "msedge"), headless=True
+            channel=os.getenv("ECG_BROWSER_CHANNEL") or os.getenv("PULSE_BROWSER_CHANNEL", "msedge"), headless=True
         )
         for width in (1440, 390):
             page = browser.new_page(viewport={"width": width, "height": 900})

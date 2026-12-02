@@ -1,4 +1,4 @@
-# Pulse v2 数据接口
+# ECG v2 数据接口
 
 服务根地址 `http://127.0.0.1:8000/api/v1`。GET 返回 JSON。市场取 CN、HK、US。URL 中的 symbol 使用返回的标准代码并进行 URL 编码。
 

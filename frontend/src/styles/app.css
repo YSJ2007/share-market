@@ -41,10 +41,9 @@ button:focus-visible {
 .brand { gap: 9px; font-size: 21px; font-weight: 700; letter-spacing: -.035em; width: fit-content; }
 
 .brand-mark {
-  width: 26px;
-  height: 16px;
-  background: currentColor;
-  clip-path: polygon(0 55%, 23% 55%, 40% 12%, 59% 74%, 71% 52%, 100% 52%, 100% 67%, 76% 67%, 56% 100%, 38% 39%, 29% 69%, 0 69%);
+  width: 34px;
+  height: auto;
+  flex-shrink: 0;
 }
 
 .stock-search { position: relative; min-width: 0; z-index: 2; }

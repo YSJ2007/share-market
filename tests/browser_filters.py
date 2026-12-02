@@ -3,7 +3,7 @@ import os
 
 from playwright.sync_api import expect, sync_playwright
 
-BASE = os.getenv("PULSE_TEST_URL", "http://127.0.0.1:5173")
+BASE = os.getenv("ECG_TEST_URL") or os.getenv("PULSE_TEST_URL", "http://127.0.0.1:5173")
 
 
 def check(browser, width):
@@ -115,7 +115,7 @@ def check(browser, width):
         for symbol in ("SZ000725","SZ300750","SZ000725"):
             visit("/markets?q="+symbol)
             page.locator("tbody tr a").first.click()
-            page.wait_for_function("s=>JSON.parse(localStorage.getItem('pulse.history')||'[]').at(-1)?.symbol===s",arg=symbol,timeout=45000)
+            page.wait_for_function("s=>JSON.parse(localStorage.getItem('ecg.history')||'[]').at(-1)?.symbol===s",arg=symbol,timeout=45000)
         page.get_by_role("link",name="浏览足迹").click()
         expect(page.locator("tbody tr")).to_have_count(2)
         expect(page.locator("tbody tr").first).to_contain_text("SZ000725")
@@ -158,7 +158,7 @@ def check(browser, width):
 
 if __name__ == "__main__":
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel=os.getenv("PULSE_BROWSER_CHANNEL", "msedge"), headless=True)
+        browser = p.chromium.launch(channel=os.getenv("ECG_BROWSER_CHANNEL") or os.getenv("PULSE_BROWSER_CHANNEL", "msedge"), headless=True)
         for width in (1440, 390):
             check(browser, width)
         browser.close()
